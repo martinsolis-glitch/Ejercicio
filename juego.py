@@ -1,19 +1,46 @@
+
 import random
 
 # Opciones disponibles
 opciones = ["piedra", "papel", "tijera"]
 
-# Presentación del juego
-print("==============================")
-print("     PIEDRA, PAPEL O TIJERA")
-print("==============================")
+def jugar():
+    print("==============================")
+    print("    PIEDRA, PAPEL O TIJERA")
+    print("==============================")
 
-# Solicitar elección al jugador
-jugador = input("Elige piedra, papel o tijera: ").lower()
+    # Bucle principal del juego
+    while True:
+        jugador = input("\nElige piedra, papel o tijera: ").lower().strip()
 
-# Generar elección de la computadora
-computadora = random.choice(opciones)
+        # Validar la elección del jugador
+        if jugador not in opciones:
+            print("Opción no válida. Inténtalo nuevamente.")
+            continue
 
-# Mostrar elecciones
-print("Tu elección:", jugador)
-print("Elección de la computadora:", computadora)
+        # Elección aleatoria de la computadora
+        computadora = random.choice(opciones)
+
+        print("Tu elección:", jugador)
+        print("Computadora:", computadora)
+
+        # Determinar el resultado
+        if jugador == computadora:
+            print("¡Empate!")
+        elif (jugador == "piedra" and computadora == "tijera") or \
+             (jugador == "papel" and computadora == "piedra") or \
+             (jugador == "tijera" and computadora == "papel"):
+            print("¡Ganaste!")
+        else:
+            print("¡Perdiste!")
+
+        # Preguntar si desea continuar
+        continuar = input("\n¿Quieres jugar otra vez? (si/no): ").lower().strip()
+
+        if continuar not in ["si", "sí", "s"]:
+            print("¡Gracias por jugar!")
+            break
+
+
+# Iniciar el programa
+jugar()
